@@ -1,5 +1,9 @@
 """Async Tesla Powerwall 3 client (TEDAPI v1r over RSA-signed LAN).
 
+Deprecated: this package is no longer maintained. Use
+``tesla_fleet_api.tesla.powerwall`` from the ``tesla-fleet-api`` package, which
+has the same names.
+
 This package provides a single high-level entry point,
 :class:`PowerwallClient`, plus typed exceptions and TypedDict response models.
 
@@ -9,6 +13,8 @@ an already-paired private key.
 """
 
 from __future__ import annotations
+
+import warnings
 
 from .authorized_clients import (
     AuthorizationRole,
@@ -74,7 +80,14 @@ from .models import (
     StatusPayload,
 )
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
+
+warnings.warn(
+    "aiopowerwall is deprecated and no longer maintained; "
+    "use tesla_fleet_api.tesla.powerwall from the tesla-fleet-api package instead",
+    DeprecationWarning,
+    stacklevel=2,
+)
 
 __all__ = [
     "DEFAULT_GATEWAY_HOST",
