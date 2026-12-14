@@ -1,5 +1,32 @@
 # aiopowerwall
 
+> [!WARNING]
+> **Deprecated.** aiopowerwall is no longer maintained. Its Powerwall client
+> now lives in [tesla-fleet-api](https://pypi.org/project/tesla-fleet-api/) as
+> `tesla_fleet_api.tesla.powerwall`. Version 0.11.0 is the last release, and
+> importing it raises a `DeprecationWarning`.
+
+## Migrating to tesla-fleet-api
+
+1. Replace the `aiopowerwall` dependency with `tesla-fleet-api`.
+2. Change `from aiopowerwall import ...` to
+   `from tesla_fleet_api.tesla.powerwall import ...`. Every public name is the
+   same, except `__version__`.
+
+Behaviour that differs from aiopowerwall 0.10.0:
+
+- `cancel_max_backup()`, `schedule_max_backup()` and
+  `remove_authorized_client()` now raise when the gateway reports a failure,
+  instead of returning success.
+- `curtail()` and `restore_from_curtailment()` keep a fractional backup
+  reserve, such as 20.5%, instead of rounding it down.
+- `battery_units()` matches an expansion with no serial only to a battery
+  row that also has no serial.
+- A new `PowerwallEmptyReplyError` is raised when the gateway answers with an
+  empty reply to a request that needs data.
+
+The rest of this README describes aiopowerwall 0.10.0.
+
 An async Tesla Powerwall 3 client built on `aiohttp`, written for Home
 Assistant and any other asyncio code.
 
